@@ -19,6 +19,7 @@ export default function InterviewTable({ interviews }: InterviewTableProps) {
   const [priorityFilter, setPriorityFilter] = useState<PriorityLevel | ''>('');
   const [sortKey, setSortKey] = useState<SortKey>('dateApplied');
   const [sortAsc, setSortAsc] = useState(false);
+  const [showRejected, setShowRejected] = useState(true);
 
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -35,6 +36,7 @@ export default function InterviewTable({ interviews }: InterviewTableProps) {
         const q = search.toLowerCase();
         if (!i.jobTitle.toLowerCase().includes(q) && !i.company.toLowerCase().includes(q)) return false;
       }
+      if (!showRejected && i.stage === 'Rejected') return false;
       if (stageFilter && i.stage !== stageFilter) return false;
       if (jobTypeFilter && i.jobType !== jobTypeFilter) return false;
       if (priorityFilter && i.priorityLevel !== priorityFilter) return false;
@@ -103,6 +105,16 @@ export default function InterviewTable({ interviews }: InterviewTableProps) {
           <option value="">All Priorities</option>
           {PRIORITY_LEVELS.map((p) => <option key={p} value={p}>{p}</option>)}
         </select>
+        <button
+          onClick={() => setShowRejected(!showRejected)}
+          className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+            showRejected
+              ? 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+              : 'bg-red-100 text-red-700 hover:bg-red-200'
+          }`}
+        >
+          {showRejected ? 'Show Rejected' : 'Rejected Hidden'}
+        </button>
       </div>
 
       {/* Results count */}
