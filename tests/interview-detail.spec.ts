@@ -9,7 +9,7 @@ test.describe('Interview Detail Page', () => {
     await page.getByPlaceholder('e.g. Jane Street').fill('Meta');
     await page.getByRole('button', { name: 'Add Interview' }).click();
     // Navigate to detail
-    await page.getByText('Meta').click();
+    await page.getByRole('cell', { name: 'Meta' }).or(page.locator('p').filter({ hasText: 'Meta' })).first().click();
     await expect(page).toHaveURL(/\/interviews\/.+/);
   });
 

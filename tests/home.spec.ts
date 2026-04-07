@@ -28,8 +28,8 @@ test.describe('Home Page', () => {
 
     await page.getByRole('button', { name: 'Add Interview' }).click();
 
-    await expect(page.getByText('Google')).toBeVisible();
-    await expect(page.getByText('ML Engineer')).toBeVisible();
+    await expect(page.getByRole('cell', { name: 'Google' }).or(page.locator('p').filter({ hasText: 'Google' })).first()).toBeVisible();
+    await expect(page.getByRole('cell', { name: 'ML Engineer' }).or(page.locator('p').filter({ hasText: 'ML Engineer' })).first()).toBeVisible();
   });
 
   test('shows validation errors for empty required fields', async ({ page }) => {
@@ -50,7 +50,7 @@ test.describe('Home Page', () => {
     await page.getByRole('button', { name: 'Add Interview' }).click();
 
     // Click the interview row/card
-    await page.getByText('Citadel').click();
+    await page.getByRole('cell', { name: 'Citadel' }).or(page.locator('p').filter({ hasText: 'Citadel' })).first().click();
 
     await expect(page).toHaveURL(/\/interviews\/.+/);
     await expect(page.getByText('Quant Researcher')).toBeVisible();
