@@ -76,11 +76,44 @@ export default function PrepPageLayout({ content }: PrepPageLayoutProps) {
 
       {/* Resources */}
       <div className="bg-white border border-slate-200 rounded-lg shadow-sm p-6">
-        <h2 className="text-xl font-semibold text-slate-900 mb-4">Recommended Resources</h2>
+        <h2 className="text-xl font-semibold text-slate-900 mb-6">Recommended Resources</h2>
+
+        {/* Books */}
+        <h3 className="text-lg font-semibold text-slate-800 mb-3 flex items-center gap-2">
+          <svg className="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          Books
+        </h3>
+        <div className="space-y-3 mb-8">
+          {content.books.map((r, i) => (
+            <div key={i} className="border-l-2 border-slate-300 pl-4">
+              <h4 className="font-medium text-slate-900 text-sm">{r.name}</h4>
+              <p className="text-sm text-slate-600">{r.description}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Online */}
+        <h3 className="text-lg font-semibold text-slate-800 mb-3 flex items-center gap-2">
+          <svg className="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+          </svg>
+          Online Resources
+        </h3>
         <div className="space-y-3">
-          {content.resources.map((r, i) => (
+          {content.online.map((r, i) => (
             <div key={i} className="border-l-2 border-blue-400 pl-4">
-              <h3 className="font-medium text-slate-900 text-sm">{r.name}</h3>
+              {r.url ? (
+                <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-medium text-blue-600 hover:text-blue-800 text-sm inline-flex items-center gap-1">
+                  {r.name}
+                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              ) : (
+                <h4 className="font-medium text-slate-900 text-sm">{r.name}</h4>
+              )}
               <p className="text-sm text-slate-600">{r.description}</p>
             </div>
           ))}

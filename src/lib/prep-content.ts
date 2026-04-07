@@ -1,10 +1,17 @@
+export interface Resource {
+  name: string;
+  description: string;
+  url?: string;
+}
+
 export interface PrepContent {
   title: string;
   slug: string;
   description: string;
   pipeline: { stage: string; description: string }[];
   topics: { name: string; items: string[] }[];
-  resources: { name: string; description: string }[];
+  books: Resource[];
+  online: Resource[];
   sampleQuestions: string[];
 }
 
@@ -76,12 +83,20 @@ export const prepContent: Record<string, PrepContent> = {
         ],
       },
     ],
-    resources: [
+    books: [
       { name: 'Ace the Data Science Interview (Nick Singh & Kevin Huo)', description: 'The go-to book covering SQL, probability, statistics, ML, and product questions with 201 real interview questions.' },
-      { name: 'StrataScratch', description: 'Platform with real SQL and Python interview questions from top companies.' },
-      { name: 'LeetCode SQL Study Plan', description: 'Structured SQL practice problems from easy to hard.' },
-      { name: 'Brilliant.org - Probability & Statistics', description: 'Interactive courses for building intuition around probability.' },
-      { name: 'Mode Analytics SQL Tutorial', description: 'Free, comprehensive SQL tutorial with real datasets.' },
+      { name: 'Naked Statistics (Charles Wheelan)', description: 'Approachable intro to statistics concepts — great for building intuition before technical prep.' },
+      { name: 'Python for Data Analysis (Wes McKinney)', description: 'Comprehensive guide to pandas, numpy, and data wrangling in Python by the creator of pandas.' },
+    ],
+    online: [
+      { name: 'StrataScratch', description: 'Real SQL and Python interview questions from top companies like Meta, Google, Amazon.', url: 'https://www.stratascratch.com/' },
+      { name: 'LeetCode SQL Study Plan', description: 'Structured SQL practice problems from easy to hard.', url: 'https://leetcode.com/studyplan/top-sql-50/' },
+      { name: 'Mode SQL Tutorial', description: 'Free, comprehensive SQL tutorial with real datasets and interactive exercises.', url: 'https://mode.com/sql-tutorial/' },
+      { name: 'Brilliant.org', description: 'Interactive courses for building intuition around probability and statistics.', url: 'https://brilliant.org/courses/probability/' },
+      { name: 'Kaggle Learn', description: 'Free micro-courses on Python, pandas, ML, SQL, and data visualization.', url: 'https://www.kaggle.com/learn' },
+      { name: 'DataLemur', description: 'SQL interview questions with company tags and difficulty levels.', url: 'https://datalemur.com/' },
+      { name: 'StatQuest (YouTube)', description: 'Josh Starmer explains statistics and ML concepts with clear, visual breakdowns.', url: 'https://www.youtube.com/@statquest' },
+      { name: 'AB Testing Guide by Evan Miller', description: 'Interactive tools and articles on A/B test design and analysis.', url: 'https://www.evanmiller.org/ab-testing/' },
     ],
     sampleQuestions: [
       'How would you design an A/B test for a new checkout flow? What metrics would you track?',
@@ -155,12 +170,21 @@ export const prepContent: Record<string, PrepContent> = {
         ],
       },
     ],
-    resources: [
+    books: [
       { name: 'A Practical Guide to Quantitative Finance Interviews (Xinfeng Zhou)', description: 'The "green book" — the most comprehensive quant interview prep book covering probability, math, and brainteasers.' },
       { name: 'Heard on the Street (Timothy Crack)', description: 'Classic collection of quant interview questions and puzzles.' },
       { name: '50 Challenging Problems in Probability (Frederick Mosteller)', description: 'Elegant probability problems that build deep intuition.' },
-      { name: 'Brainstellar', description: 'Curated collection of quant interview puzzles and brainteasers sorted by difficulty.' },
-      { name: 'QuantNet Forums', description: 'Community discussions on quant interview experiences and preparation strategies.' },
+      { name: 'Options, Futures, and Other Derivatives (John Hull)', description: 'The standard reference for derivatives pricing and financial math.' },
+    ],
+    online: [
+      { name: 'Zetamac', description: 'Mental math speed trainer — the standard tool quant firms expect you to practice with.', url: 'https://arithmetic.zetamac.com/' },
+      { name: 'Brainstellar', description: 'Curated quant interview puzzles and brainteasers sorted by difficulty.', url: 'https://brainstellar.com/' },
+      { name: 'QuantNet Forums', description: 'Community discussions on quant interview experiences and prep strategies.', url: 'https://quantnet.com/forums/' },
+      { name: 'Jane Street Puzzles', description: 'Monthly puzzles from Jane Street — great practice for the style of thinking quant firms test.', url: 'https://www.janestreet.com/puzzles/' },
+      { name: 'Project Euler', description: 'Mathematical/programming problems that sharpen the quantitative thinking quant roles require.', url: 'https://projecteuler.net/' },
+      { name: 'Glassdoor Quant Interview Questions', description: 'Real interview questions reported by candidates at quant firms.', url: 'https://www.glassdoor.com/Interview/quantitative-trader-interview-questions-SRCH_KO0,19.htm' },
+      { name: 'Rankyourbrain', description: 'Probability and logic puzzles commonly asked in quant interviews.', url: 'https://rankyourbrain.com/' },
+      { name: 'Tradertest.org', description: 'Mental math and sequences tests modeled after real trading firm assessments.', url: 'https://www.tradertest.org/' },
     ],
     sampleQuestions: [
       'Two fair dice are rolled. What is the probability the sum is greater than 8?',
@@ -238,12 +262,23 @@ export const prepContent: Record<string, PrepContent> = {
         ],
       },
     ],
-    resources: [
+    books: [
       { name: 'Designing Machine Learning Systems (Chip Huyen)', description: 'Covers the full ML lifecycle from data to deployment. Essential for ML system design interviews.' },
       { name: 'Machine Learning System Design Interview (Alex Xu)', description: 'Structured approach to ML system design questions with real examples.' },
-      { name: 'Stanford CS229 / CS231n / CS224n Notes', description: 'World-class lecture notes on ML fundamentals, computer vision, and NLP.' },
-      { name: 'Papers With Code', description: 'Stay current on state-of-the-art methods and benchmark results.' },
-      { name: 'LeetCode (NeetCode 150)', description: 'Core coding problems every ML engineer should be comfortable with.' },
+      { name: 'Deep Learning (Goodfellow, Bengio, Courville)', description: 'The definitive deep learning textbook — covers theory from fundamentals to advanced topics.' },
+      { name: 'Hands-On Machine Learning (Aurelien Geron)', description: 'Practical guide to ML with scikit-learn, Keras, and TensorFlow. Great for implementation practice.' },
+    ],
+    online: [
+      { name: 'Stanford CS229 (Machine Learning)', description: 'Andrew Ng\'s ML course — foundational lecture notes and problem sets.', url: 'https://cs229.stanford.edu/' },
+      { name: 'Stanford CS231n (Computer Vision)', description: 'Deep learning for visual recognition — covers CNNs, detection, segmentation.', url: 'https://cs231n.stanford.edu/' },
+      { name: 'Stanford CS224n (NLP)', description: 'Natural language processing with deep learning — covers transformers, attention, LLMs.', url: 'https://web.stanford.edu/class/cs224n/' },
+      { name: 'Papers With Code', description: 'Browse state-of-the-art ML papers with code implementations and benchmarks.', url: 'https://paperswithcode.com/' },
+      { name: 'NeetCode 150', description: 'Curated LeetCode problems covering all major coding patterns for ML engineer interviews.', url: 'https://neetcode.io/practice' },
+      { name: 'LeetCode', description: 'The standard platform for coding interview practice with thousands of problems.', url: 'https://leetcode.com/' },
+      { name: 'Weights & Biases MLOps Course', description: 'Free course on ML experiment tracking, model management, and production ML.', url: 'https://www.wandb.courses/' },
+      { name: 'fast.ai', description: 'Practical deep learning courses — top-down teaching approach, free and excellent.', url: 'https://www.fast.ai/' },
+      { name: 'Hugging Face Course', description: 'Free NLP course covering transformers, fine-tuning, and the HF ecosystem.', url: 'https://huggingface.co/learn' },
+      { name: '3Blue1Brown Neural Networks (YouTube)', description: 'Beautiful visual explanations of neural networks and linear algebra.', url: 'https://www.youtube.com/@3blue1brown' },
     ],
     sampleQuestions: [
       'Design a recommendation system for a video streaming platform. How would you handle cold start?',
@@ -322,12 +357,23 @@ export const prepContent: Record<string, PrepContent> = {
         ],
       },
     ],
-    resources: [
-      { name: 'NeetCode 150', description: 'Curated list of 150 LeetCode problems covering all major patterns. The most efficient way to prepare.' },
-      { name: 'System Design Interview (Alex Xu, Vol 1 & 2)', description: 'Step-by-step walkthroughs of 20+ system design problems.' },
+    books: [
       { name: 'Cracking the Coding Interview (Gayle McDowell)', description: 'Classic interview prep book with 189 problems and detailed solutions.' },
-      { name: 'Blind 75', description: 'The original curated LeetCode list that started it all. A subset of NeetCode 150.' },
-      { name: 'Grokking the System Design Interview', description: 'Visual, pattern-based approach to system design questions.' },
+      { name: 'System Design Interview (Alex Xu, Vol 1 & 2)', description: 'Step-by-step walkthroughs of 20+ system design problems.' },
+      { name: 'Designing Data-Intensive Applications (Martin Kleppmann)', description: 'Deep dive into distributed systems — excellent for senior SWE system design rounds.' },
+      { name: 'Clean Code (Robert Martin)', description: 'Principles of writing clean, maintainable code — good for code quality discussions.' },
+    ],
+    online: [
+      { name: 'NeetCode 150', description: 'Curated list of 150 LeetCode problems covering all major patterns. The most efficient way to prepare.', url: 'https://neetcode.io/practice' },
+      { name: 'LeetCode', description: 'The standard coding interview prep platform with thousands of problems and contests.', url: 'https://leetcode.com/' },
+      { name: 'Blind 75', description: 'The original curated LeetCode list — a focused subset of the most common interview problems.', url: 'https://leetcode.com/discuss/general-discussion/460599/blind-75-leetcode-questions' },
+      { name: 'NeetCode YouTube', description: 'Video explanations for every NeetCode 150 problem with clear walkthroughs.', url: 'https://www.youtube.com/@NeetCode' },
+      { name: 'Grokking the System Design Interview', description: 'Visual, pattern-based approach to system design questions.', url: 'https://www.designgurus.io/course/grokking-the-system-design-interview' },
+      { name: 'System Design Primer (GitHub)', description: 'Free, comprehensive system design study guide with diagrams and examples.', url: 'https://github.com/donnemartin/system-design-primer' },
+      { name: 'Visualgo', description: 'Visualize data structures and algorithms step by step — great for building intuition.', url: 'https://visualgo.net/' },
+      { name: 'HackerRank', description: 'Coding challenges, contests, and interview prep kits organized by domain.', url: 'https://www.hackerrank.com/' },
+      { name: 'Pramp', description: 'Free peer-to-peer mock interviews — practice with real people.', url: 'https://www.pramp.com/' },
+      { name: 'Tech Interview Handbook', description: 'Free curated guide covering resume, coding, system design, and behavioral prep.', url: 'https://www.techinterviewhandbook.org/' },
     ],
     sampleQuestions: [
       'Design a URL shortener (like bit.ly). How would you handle billions of URLs?',
