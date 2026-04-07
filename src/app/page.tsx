@@ -34,7 +34,7 @@ export default function Home() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900">Interview Tracker</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Application Tracker</h1>
         <span className="text-sm text-slate-500">{interviews.length} application{interviews.length !== 1 ? 's' : ''}</span>
       </div>
 
@@ -72,7 +72,7 @@ export default function Home() {
           onClick={() => setFormOpen(!formOpen)}
           className="w-full px-6 py-4 flex items-center justify-between text-left"
         >
-          <span className="font-semibold text-slate-900">Add New Interview</span>
+          <span className="font-semibold text-slate-900">Add New Job</span>
           <svg
             className={`w-5 h-5 text-slate-500 transition-transform ${formOpen ? 'rotate-180' : ''}`}
             fill="none" stroke="currentColor" viewBox="0 0 24 24"

@@ -9,7 +9,7 @@ interface InterviewTableProps {
   interviews: Interview[];
 }
 
-type SortKey = 'dateApplied' | 'company' | 'stage';
+type SortKey = 'dateApplied' | 'company' | 'stage' | 'nextInterviewDate';
 
 export default function InterviewTable({ interviews }: InterviewTableProps) {
   const router = useRouter();
@@ -48,19 +48,21 @@ export default function InterviewTable({ interviews }: InterviewTableProps) {
         cmp = a.company.localeCompare(b.company);
       } else if (sortKey === 'stage') {
         cmp = STAGE_ORDER[a.stage] - STAGE_ORDER[b.stage];
+      } else if (sortKey === 'nextInterviewDate') {
+        cmp = (a.nextInterviewDate || '').localeCompare(b.nextInterviewDate || '');
       }
       return sortAsc ? cmp : -cmp;
     });
 
   const SortIcon = ({ column }: { column: SortKey }) => {
-    if (sortKey !== column) return <span className="text-slate-400 ml-1">&#8597;</span>;
-    return <span className="ml-1">{sortAsc ? '&#9650;' : '&#9660;'}</span>;
+    if (sortKey !== column) return <span className="text-slate-400 ml-1">{'\u2195'}</span>;
+    return <span className="ml-1">{sortAsc ? '\u25B2' : '\u25BC'}</span>;
   };
 
   if (interviews.length === 0) {
     return (
       <div className="text-center py-12 text-slate-500">
-        <p className="text-lg font-medium">No interviews tracked yet</p>
+        <p className="text-lg font-medium">No applications tracked yet</p>
         <p className="text-sm mt-1">Add your first one using the form above!</p>
       </div>
     );
@@ -104,7 +106,7 @@ export default function InterviewTable({ interviews }: InterviewTableProps) {
       </div>
 
       {/* Results count */}
-      <p className="text-xs text-slate-500 mb-2">{filtered.length} of {interviews.length} interviews</p>
+      <p className="text-xs text-slate-500 mb-2">{filtered.length} of {interviews.length} applications</p>
 
       {/* Table (desktop) */}
       <div className="hidden md:block overflow-x-auto">
@@ -121,9 +123,11 @@ export default function InterviewTable({ interviews }: InterviewTableProps) {
               </th>
               <th className="py-3 pr-4 font-medium">Priority</th>
               <th className="py-3 pr-4 font-medium cursor-pointer" onClick={() => handleSort('dateApplied')}>
-                Applied <SortIcon column="dateApplied" />
+                Date Applied <SortIcon column="dateApplied" />
               </th>
-              <th className="py-3 font-medium">Next Date</th>
+              <th className="py-3 font-medium cursor-pointer" onClick={() => handleSort('nextInterviewDate')}>
+                Next Interview Date <SortIcon column="nextInterviewDate" />
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -179,7 +183,7 @@ export default function InterviewTable({ interviews }: InterviewTableProps) {
       </div>
 
       {filtered.length === 0 && interviews.length > 0 && (
-        <p className="text-center py-8 text-slate-500 text-sm">No interviews match your filters.</p>
+        <p className="text-center py-8 text-slate-500 text-sm">No applications match your filters.</p>
       )}
     </div>
   );
